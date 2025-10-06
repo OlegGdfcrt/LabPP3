@@ -1,71 +1,46 @@
 import java.util.Scanner;
 
-class LabPP3 {
+class LabPP4 {
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("Введите текст (пустая строка для завершения ввода):");
+        System.out.print("Введите зашифрованный текст: ");
+        String encryptedText = scanner.nextLine();
 
-        StringBuilder textBuilder = new StringBuilder();
+        String decryptedText = decode(encryptedText);
 
-        String line;
-        while (!(line = scanner.nextLine()).isEmpty()) {
-            textBuilder.append(line).append(" ");
-        }
-
-        String text = textBuilder.toString();
-
-        if (text.trim().isEmpty()) {
-            System.out.println("Текст не был введен.");
-            return;
-        }
-
-        char[] uniqueLetters = new char[text.length()];
-        int count = 0;
-
-        for (int i = 0; i < text.length(); i++) {
-            char c = text.charAt(i);
-
-            if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
-                    (c >= 'а' && c <= 'я') || (c >= 'А' && c <= 'Я')) {
-
-                char lowerChar = Character.toLowerCase(c);
-
-                boolean alreadyExists = false;
-                for (int j = 0; j < count; j++) {
-                    if (uniqueLetters[j] == lowerChar) {
-                        alreadyExists = true;
-                        break;
-                    }
-                }
-
-                if (!alreadyExists) {
-                    uniqueLetters[count] = lowerChar;
-                    count++;
-                }
-            }
-        }
-
-        for (int i = 0; i < count - 1; i++) {
-            for (int j = 0; j < count - i - 1; j++) {
-                if (uniqueLetters[j] > uniqueLetters[j + 1]) {
-                    char temp = uniqueLetters[j];
-                    uniqueLetters[j] = uniqueLetters[j + 1];
-                    uniqueLetters[j + 1] = temp;
-                }
-            }
-        }
-
-        if (count == 0) {
-            System.out.println("В тексте не найдено букв.");
-        } else {
-            System.out.println("Уникальные буквы в алфавитном порядке:");
-            for (int i = 0; i < count; i++) {
-                System.out.print(uniqueLetters[i] + " ");
-            }
-            System.out.println();
-        }
+        System.out.println("Расшифрованный текст: " + decryptedText);
 
         scanner.close();
+    }
+
+    public static String decode(String encryptedText) {
+        if (encryptedText == null || encryptedText.isEmpty()) {
+            return encryptedText;
+        }
+
+        int length = encryptedText.length();
+        char[] result = new char[length];
+
+        int group1Size = (length + 2) / 3;
+        int group2Size = (length + 1) / 3;
+        int group3Size = length / 3;
+
+        int index = 0;
+
+        for (int i = 0; i < group1Size; i++) {
+            result[i * 3] = encryptedText.charAt(index++);
+        }
+
+        for (int i = 0; i < group2Size; i++) {
+            result[i * 3 + 1] = encryptedText.charAt(index++);
+        }
+
+        for (int i = 0; i < group3Size; i++) {
+            result[i * 3 + 2] = encryptedText.charAt(index++);
+        }
+
+        return new String(result);
     }
 }
